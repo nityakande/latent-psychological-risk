@@ -1,0 +1,39 @@
+# Latent Psychological Risk Modelling — Configuration
+# Suicidal Ideation Detection from Social Media Text
+
+data:
+  dataset: "vibhorag101/suicide-prediction-dataset-phr"
+  max_length: 128
+  train_split: 0.70
+  val_split: 0.15
+  test_split: 0.15
+
+model:
+  name: "mental/mental-roberta-base"   # Domain-adapted RoBERTa for mental health text
+  # Alternatives: "bert-base-uncased", "roberta-base", "distilbert-base-uncased"
+  num_labels: 2
+
+training:
+  epochs: 10
+  batch_size: 16
+  learning_rate: 2.0e-5
+  warmup_ratio: 0.06
+  focal_alpha: 0.25
+  focal_gamma: 2.0
+  layer_wise_decay: 0.95
+  gradient_clip: 1.0
+  mixed_precision: true
+
+evaluation:
+  metrics: ["accuracy", "f1", "precision", "recall", "roc_auc"]
+  threshold: 0.5   # Decision threshold (can be tuned for recall vs precision)
+
+interpretability:
+  attention_visualization: true
+  top_k_tokens: 10
+
+paths:
+  data_dir: "data/"
+  checkpoint_dir: "results/checkpoints/"
+  figures_dir: "results/figures/"
+  metrics_dir: "results/metrics/"
